@@ -1,0 +1,17 @@
+class Character:
+    def __init__(self, name: str, health: int, strength: int, agility: int) -> None:
+        self.name = name
+        self.health = health
+        self.strength = strength
+        self.agility = agility
+
+    def attack(self, target):
+        target.health -= self.strength
+        print(f"{self.name} attacks {target.name} for {self.strength} damage!")
+        target.health = max(target.health, 0)
+        print(f"{target.name}'s remaining health is {target.health}.")
+        if not target.is_alive():
+            print(f"{target.name} perished!")
+
+    def is_alive(self):
+        return self.health > 0
