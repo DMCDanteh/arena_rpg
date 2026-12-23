@@ -3,15 +3,21 @@ from character import Character
 
 def combat(player, enemy):
     print(f"{player.name} encounters {enemy.name} get ready for battle!")
-    while player.is_alive() and enemy.is_alive():
-        player.gain_readiness()
-        enemy.gain_readiness()
-        while player.is_ready() and enemy.is_alive():
-            player.attack(enemy)
-            player.spend_readiness()
-        while enemy.is_alive() and enemy.is_ready() and player.is_alive():
-            enemy.attack(player)
-            enemy.spend_readiness()
+    if player.agility >= enemy.agility:
+        first_attacker = player
+        second_attacker = enemy
+    else:
+        first_attacker = enemy
+        second_attacker = player
+    while first_attacker.is_alive() and second_attacker.is_alive():
+        first_attacker.gain_readiness()
+        second_attacker.gain_readiness()
+        while first_attacker.is_ready() and second_attacker.is_alive():
+            first_attacker.attack(second_attacker)
+            first_attacker.spend_readiness()
+        while second_attacker.is_alive() and second_attacker.is_ready() and first_attacker.is_alive():
+            second_attacker.attack(first_attacker)
+            second_attacker.spend_readiness()
     if not player.is_alive():
         print("You lose!")
     else:
