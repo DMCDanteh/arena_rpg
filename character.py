@@ -25,3 +25,8 @@ class Character:
 
     def spend_readiness(self):
         self.readiness -= 100
+
+    def readiness_bar(self):
+        filled_segments = min(self.readiness//5, 20)
+        empty_segments = 20 - filled_segments
+        return ("█"*filled_segments)+("░"*empty_segments)
