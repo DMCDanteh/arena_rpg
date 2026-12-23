@@ -4,6 +4,7 @@ class Character:
         self.health = health
         self.strength = strength
         self.agility = agility
+        self.readiness = 0
 
     def attack(self, target):
         target.health -= self.strength
@@ -15,3 +16,12 @@ class Character:
 
     def is_alive(self):
         return self.health > 0
+
+    def gain_readiness(self):
+        self.readiness += self.agility
+
+    def is_ready(self):
+        return self.readiness >= 100
+
+    def spend_readiness(self):
+        self.readiness -= 100
