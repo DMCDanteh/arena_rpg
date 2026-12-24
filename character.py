@@ -1,10 +1,13 @@
 class Character:
-    def __init__(self, name: str, health: int, strength: int, agility: int) -> None:
+    def __init__(self, name: str, char_class: str, health: int, strength: int, agility: int) -> None:
         self.name = name
         self.health = health
+        self.max_health = health
         self.strength = strength
         self.agility = agility
+        self.level = 1
         self.readiness = 0
+        self.char_class = char_class
 
     def attack(self, target):
         target.health -= self.strength
