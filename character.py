@@ -8,10 +8,15 @@ class Character:
         self.level = 1
         self.readiness = 0
         self.char_class = char_class
+        self.defending = False
 
     def attack(self, target):
-        target.health -= self.strength
-        print(f"{self.name} attacks {target.name} for {self.strength} damage!")
+        if target.defending:
+            damage = self.strength // 2
+        else:
+            damage = self.strength
+        target.health -= damage
+        print(f"{self.name} attacks {target.name} for {damage} damage!")
         target.health = max(target.health, 0)
         print(f"{target.name}'s remaining health is {target.health}.")
         if not target.is_alive():

@@ -1,18 +1,7 @@
 from character import Character
 from combat import combat, setup_display
+from constants import CLASS_STATS
 
-CLASS_STATS = {
-    "Barbarian": {
-        "health": 200,
-        "strength": 40,
-        "agility": 10,
-    },
-    "Rogue": {
-        "health": 200,
-        "strength": 20,
-        "agility": 20,
-    },
-}
 
 def main_menu():
     while True:
@@ -143,10 +132,14 @@ def goblin_arena(player):
     try:
         for fight in range(1, 4):
             player.readiness = 0
+            player.defending = False
             goblin = Character("Little Shit", "Goblin", 60, 15, 10)
             setup_display()
             print(f"Starting fight {fight}/3.")
-            combat(player, goblin)
+            action = combat(player, goblin)
+            if action == "flee":
+                print("Fleeing to the arena menu. Coward.")
+                break
             if not player.is_alive():
                 print("Returning to arena menu.")
                 break
